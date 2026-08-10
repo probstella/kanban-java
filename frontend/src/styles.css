@@ -1,0 +1,337 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap');
+
+:root {
+  --bg: #1E2A28;
+  --bg-dot: rgba(246, 241, 228, 0.05);
+  --surface: #F6F1E4;
+  --surface-muted: #EDE6D3;
+  --ink: #21281F;
+  --ink-soft: #5B6459;
+  --paper-text: #F6F1E4;
+
+  --todo: #7C93A6;
+  --progress: #D9A441;
+  --done: #4E8B6C;
+
+  --danger: #B4553F;
+
+  --radius: 6px;
+  --shadow-card: 0 2px 0 rgba(0,0,0,0.08), 0 6px 14px rgba(0,0,0,0.18);
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Work Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(var(--bg-dot) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+  font-family: var(--font-body);
+  color: var(--paper-text);
+}
+
+.app {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+}
+
+/* ---------- Header ---------- */
+
+.app > header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(246, 241, 228, 0.15);
+}
+
+.app > header h1 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 3vw, 2.4rem);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.app > header h1::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--progress);
+  margin-right: 0.65rem;
+  vertical-align: middle;
+  box-shadow: 0 0 0 3px rgba(217, 164, 65, 0.25);
+}
+
+/* ---------- Buttons (global) ---------- */
+
+button {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  background: transparent;
+  color: var(--paper-text);
+  border: 1px solid rgba(246, 241, 228, 0.35);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.85rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+button:hover {
+  background-color: rgba(246, 241, 228, 0.08);
+  border-color: rgba(246, 241, 228, 0.6);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--progress);
+  outline-offset: 2px;
+}
+
+.app > header button {
+  border-color: var(--progress);
+  color: var(--progress);
+}
+
+.app > header button:hover {
+  background-color: rgba(217, 164, 65, 0.12);
+}
+
+/* ---------- New task section ---------- */
+
+.create-top {
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem 1.5rem;
+  margin-bottom: 2.5rem;
+  box-shadow: var(--shadow-card);
+}
+
+.create-top h3 {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  margin: 0 0 0.9rem;
+}
+
+.create-top input,
+.create-top textarea {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid rgba(33, 40, 31, 0.15);
+  border-radius: 4px;
+  padding: 0.6rem 0.75rem;
+  margin-bottom: 0.6rem;
+}
+
+.create-top input:focus,
+.create-top textarea:focus {
+  outline: 2px solid var(--progress);
+  outline-offset: 1px;
+  border-color: transparent;
+}
+
+.create-top textarea {
+  min-height: 64px;
+  resize: vertical;
+}
+
+.create-top button {
+  border-color: var(--done);
+  color: var(--done);
+}
+
+.create-top button:hover {
+  background-color: rgba(78, 139, 108, 0.1);
+}
+
+/* ---------- Feedback states ---------- */
+
+.feedback {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: rgba(246, 241, 228, 0.7);
+  margin-bottom: 1rem;
+}
+
+.feedback.error {
+  color: #E8907C;
+}
+
+/* ---------- Board & columns ---------- */
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.column {
+  background: rgba(246, 241, 228, 0.04);
+  border: 1px solid rgba(246, 241, 228, 0.12);
+  border-radius: var(--radius);
+  padding: 1rem;
+  min-height: 280px;
+}
+
+.column h2 {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+  color: rgba(246, 241, 228, 0.75);
+  margin: 0 0 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid rgba(246, 241, 228, 0.15);
+}
+
+/* Coluna 1 = A Fazer, 2 = Em Progresso, 3 = Concluídas */
+.column:nth-of-type(1) h2 { border-bottom-color: var(--todo); }
+.column:nth-of-type(2) h2 { border-bottom-color: var(--progress); }
+.column:nth-of-type(3) h2 { border-bottom-color: var(--done); }
+
+.column:nth-of-type(1) .card { --tab-color: var(--todo); }
+.column:nth-of-type(2) .card { --tab-color: var(--progress); }
+.column:nth-of-type(3) .card { --tab-color: var(--done); }
+
+.empty {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: rgba(246, 241, 228, 0.35);
+  padding: 1.5rem 0;
+  text-align: center;
+  border: 1px dashed rgba(246, 241, 228, 0.15);
+  border-radius: var(--radius);
+}
+
+/* ---------- Task cards ---------- */
+
+.card {
+  position: relative;
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: var(--radius);
+  padding: 0.9rem 1rem 1rem;
+  margin-bottom: 0.9rem;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--tab-color, var(--todo));
+}
+
+.card h3 {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  margin: 0.3rem 0 0.3rem;
+  color: var(--ink);
+}
+
+.card .desc {
+  font-size: 0.88rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+  margin: 0 0 0.75rem;
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.card-actions button {
+  font-size: 0.68rem;
+  padding: 0.4rem 0.6rem;
+  border-color: rgba(33, 40, 31, 0.2);
+  color: var(--ink-soft);
+}
+
+.card-actions button:hover {
+  background-color: rgba(33, 40, 31, 0.06);
+  border-color: rgba(33, 40, 31, 0.4);
+  color: var(--ink);
+}
+
+.card-actions button:first-child {
+  border-color: var(--tab-color, var(--todo));
+  color: var(--ink);
+}
+
+/* edit mode */
+.card input,
+.card textarea {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  border: 1px solid rgba(33, 40, 31, 0.2);
+  border-radius: 4px;
+  padding: 0.5rem 0.6rem;
+  margin-bottom: 0.5rem;
+  color: var(--ink);
+}
+
+.card textarea {
+  min-height: 56px;
+  resize: vertical;
+}
+
+/* ---------- Footer ---------- */
+
+footer {
+  margin-top: 3rem;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: rgba(246, 241, 228, 0.35);
+  letter-spacing: 0.03em;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 860px) {
+  .board {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
