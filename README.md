@@ -1,5 +1,7 @@
 # Mini Kanban — Java/Spring Boot
 
+[![CI](https://github.com/probstella/kanban-java/actions/workflows/ci.yml/badge.svg)](https://github.com/probstella/kanban-java/actions/workflows/ci.yml)
+
 Reimplementação em **Java + Spring Boot** do backend do [desafio técnico Kanban da Veritas](https://github.com/probstella/desafio-fullstack-veritas) (originalmente feito em Go, a pedido do processo seletivo). Esta versão mantém o mesmo contrato de API para reaproveitar o frontend em React já existente, e evolui a arquitetura com banco de dados relacional, validações e testes automatizados.
 
 ## 🚀 Funcionalidades
