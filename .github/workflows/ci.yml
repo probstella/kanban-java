@@ -18,5 +18,41 @@ jobs:
           java-version: '17'
           cache: maven
 
-      - name: Build e testes
+      - name: Build e testes (H2)
+        run: mvn -B verify
+
+  test-postgres:
+    name: Testes com PostgreSQL
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: kanban
+          POSTGRES_USER: kanban
+          POSTGRES_PASSWORD: kanban
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U kanban -d kanban"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      SPRING_PROFILES_ACTIVE: postgres
+      DB_HOST: localhost
+      DB_PORT: 5432
+      DB_NAME: kanban
+      DB_USER: kanban
+      DB_PASSWORD: kanban
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Build e testes (PostgreSQL)
         run: mvn -B verify
